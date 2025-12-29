@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Point / Corridas e Entregas</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0A2540">
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #ffffff;
+  padding: 20px;
+}
+h1 {
+  text-align: center;
+  font-size: 26px;
+  color: #0A2540;
+}
+input {
+  width: 100%;
+  padding: 18px;
+  margin: 15px 0;
+  font-size: 20px;
+}
+button {
+  width: 100%;
+  padding: 22px;
+  font-size: 22px;
+  background: #25D366;
+  color: white;
+  border: none;
+  border-radius: 12px;
+}
+.install {
+  background: #0A2540;
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Point<br>Corridas e Entregas</h1>
+
+<input id="origem" placeholder="📍 Onde buscar">
+<input id="destino" placeholder="🏁 Para onde ir">
+
+<button onclick="enviar()">🚗 CHAMAR CARRO</button>
+<button id="installBtn" class="install" hidden>INSTALAR APP</button>
+
+<script>
+let deferredPrompt;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBtn').hidden = false;
+});
+
+document.getElementById('installBtn').onclick = () => {
+  deferredPrompt.prompt();
+};
+
+function enviar() {
+  const msg =
+`Olá! 👋
+Gostaria de solicitar uma corrida ou entrega.
+
+📍 Origem: ${origem.value}
+🏁 Destino: ${destino.value}
+
+Aguardo retorno. Obrigado!`;
+
+  localStorage.setItem("pedido", msg);
+
+  window.open(
+    "https://wa.me/5548988770123?text=" + encodeURIComponent(msg),
+    "_blank"
+  );
+}
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+
+</body>
+</html>
